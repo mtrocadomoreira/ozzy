@@ -216,7 +216,8 @@ def _isq_exp_to_pint(isq_exp: list[float]):
 
 
 def _pint_to_tex(quant):
-    return tex_format(f"{quant.units:~L}".replace(" ", ""))
+    units_latex_string = f"{quant.units:~L}".replace(" ", "").replace("\xb5", r"\mu ")
+    return tex_format(units_latex_string)
 
 
 def set_sensible_units(

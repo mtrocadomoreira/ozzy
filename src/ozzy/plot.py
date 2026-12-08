@@ -31,16 +31,14 @@ try:
     from IPython.display import HTML, display
 except ModuleNotFoundError:
     with_ipython = False
-    print(
-        """
+    print("""
         ----------------------------------------------------------------------------
         Warning [ozzy.plot]: 
             The 'IPython' module was not found. The function ozzy.plot.show_fonts() will be unavailable.
 
             You can install IPython with:
             >> [conda|mamba|pip] install ipython
-        ----------------------------------------------------------------------------"""
-    )
+        ----------------------------------------------------------------------------""")
 else:
     with_ipython = True
 
@@ -211,7 +209,6 @@ for font_file in font_files:
     if font_name not in ozzy_fonts:
         ozzy_fonts.append(font_name)
 ozzy_fonts.sort()
-
 
 # Define the default rc parameters
 ozparams = {
