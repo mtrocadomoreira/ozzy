@@ -5,9 +5,26 @@
 
 ## Version 2.2.0 
 
-Released 26-11-2026 
+Released 08-12-2026 
 
 ### Bug Fixes
+
+* [`42bee67`](https://github.com/mtrocadomoreira/ozzy/commit/42bee67f0c865de81f98ba980372868db32c5b23): Replace upright mu character produced by `pint` with a tex `\mu`
+
+
+
+    The mu character made with `pint` is rendered incorrectly. Yes, I would love to have an upright mu in all the unit labels. Yes, I spent several hours trying to make this happen. In the end I gave up. Perhaps one day. If you really need this in your life, use the following `rcParams` and then use `\upmu` in the label instead:
+
+    ```python
+    import ozzy.plot as oplt
+
+    oplt.plt.rcParams['text.usetex'] = True
+    oplt.plt.rcParams['text.latex.preamble'] = r'\usepackage{upgreek}'
+
+    oplt.plt.plot([1,2],[3,3])
+    oplt.plt.xlabel(r"$\mathrm{\upmu m}$")
+    ```
+
 
 * [`18b126a`](https://github.com/mtrocadomoreira/ozzy/commit/18b126a4f58cd8c8da156ef1cc01aac3ce4375d6): Correct time units of openpmd files when reading field/grid records
 
